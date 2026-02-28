@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Notes to Quiz Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Notes-to-Quiz Generator</h1>
+
+        <textarea id="notes" placeholder="Paste your notes here..."></textarea>
+
+        <h3>OR Upload PDF</h3>
+        <input type="file" id="pdf" accept=".pdf">
+
+        <button onclick="generateQuiz()">Generate Quiz</button>
+
+        <div id="output"></div>
+    </div>
+
+<script>
+function generateQuiz() {
+    const notes = document.getElementById("notes").value;
+    const pdf = document.getElementById("pdf").files[0];
+
+    const formData = new FormData();
+    formData.append("notes", notes);
+    if(pdf) formData.append("pdf", pdf);
+
+    fetch("/generate", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.error) {
+            alert(data.error);
+        } else {
+            document.getElementById("output").innerText = data.quiz;
+        }
+    });
+}
+</script>
+</body>
+</html>
+
+
+
+Frontend code
